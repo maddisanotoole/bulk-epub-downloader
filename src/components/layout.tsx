@@ -183,6 +183,11 @@ export function Layout() {
     setRefreshAuthors((prev) => prev + 1);
   };
 
+  const handleAuthorClick = (author: string) => {
+    setFilterByAuthor(author);
+    setCurrentView("books");
+  };
+
   const handleBookTitlesUpdate = (titles: Map<string, string>) => {
     setBookTitles(titles);
   };
@@ -324,7 +329,10 @@ export function Layout() {
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 5 }}>
         {currentView === "addAuthor" ? (
-          <AddAuthor onAuthorAdded={handleAuthorAdded} />
+          <AddAuthor
+            onAuthorAdded={handleAuthorAdded}
+            onAuthorClick={handleAuthorClick}
+          />
         ) : currentView === "queue" ? (
           <QueueView />
         ) : (

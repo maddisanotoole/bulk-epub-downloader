@@ -100,6 +100,7 @@ export function useDownload() {
       });
     } finally {
       setDownloading(false);
+      // window.location.reload();
     }
   };
 

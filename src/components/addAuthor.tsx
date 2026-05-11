@@ -15,9 +15,10 @@ import { useAddAuthor } from "../hooks/useApi";
 
 interface AddAuthorProps {
   onAuthorAdded: () => void;
+  onAuthorClick: (author: string) => void;
 }
 
-export function AddAuthor({ onAuthorAdded }: AddAuthorProps) {
+export function AddAuthor({ onAuthorAdded, onAuthorClick }: AddAuthorProps) {
   const [authorName, setAuthorName] = useState("");
   const [reverseNames, setReverseNames] = useState(false);
   const { addAuthor, adding, error, success } = useAddAuthor();
@@ -27,6 +28,36 @@ export function AddAuthor({ onAuthorAdded }: AddAuthorProps) {
     if (words.length < 2) return name;
     const lastName = words.pop()!;
     return `${lastName} ${words.join(" ")}`;
+  };
+
+  const renderSuccessMessage = (message: string) => {
+    const parts = message.split(", ");
+    return parts.map((part, index) => {
+      const match = part.match(/(\d+) book\(s\) for (.+)$/);
+      if (match) {
+        const [, count, author] = match;
+        return (
+          <span key={index}>
+            {index > 0 && ", "}
+            {count} book(s) for{" "}
+            <Button
+              size="small"
+              onClick={() => onAuthorClick(author)}
+              sx={{ textTransform: "none", padding: 0, minWidth: "auto" }}
+            >
+              {author}
+            </Button>
+          </span>
+        );
+      } else {
+        return (
+          <span key={index}>
+            {index > 0 && ", "}
+            {part}
+          </span>
+        );
+      }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -98,7 +129,8 @@ export function AddAuthor({ onAuthorAdded }: AddAuthorProps) {
         )}
         {success && (
           <Alert severity="success" sx={{ mb: 2 }}>
-            {success}
+            Successfully added{" "}
+            {renderSuccessMessage(success.replace("Successfully added ", ""))}
           </Alert>
         )}
         <Button
