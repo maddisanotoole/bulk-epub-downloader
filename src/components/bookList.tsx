@@ -8,6 +8,8 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  CircularProgress,
+  Box,
 } from "@mui/material";
 import { Image as ImageIcon } from "@mui/icons-material";
 import { CopyableText } from "./copyableText";
@@ -28,6 +30,7 @@ type BookListProps = {
     allSelected: boolean,
   ) => void;
   onAvailableLanguagesUpdate: (languages: string[]) => void;
+  downloadingUrls: string[];
 };
 
 export const BookList = ({
@@ -42,6 +45,7 @@ export const BookList = ({
   searchQuery,
   onFilteredCountUpdate,
   onAvailableLanguagesUpdate,
+  downloadingUrls,
 }: BookListProps) => {
   const { links, loading, error } = useLinks(filterByAuthor);
 
@@ -127,12 +131,16 @@ export const BookList = ({
         {filteredLinks.map((l) => (
           <ListItemButton key={l.url} onClick={handleToggle(l.bookUrl)}>
             <ListItemIcon>
-              <Checkbox
-                edge="start"
-                checked={checked.includes(l.bookUrl)}
-                tabIndex={-1}
-                disableRipple
-              />
+              {downloadingUrls.includes(l.bookUrl) ? (
+                <CircularProgress size={24} />
+              ) : (
+                <Checkbox
+                  edge="start"
+                  checked={checked.includes(l.bookUrl)}
+                  tabIndex={-1}
+                  disableRipple
+                />
+              )}
             </ListItemIcon>
             <ListItemAvatar>
               <Avatar

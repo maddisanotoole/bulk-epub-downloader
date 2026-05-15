@@ -78,6 +78,7 @@ export function Layout() {
   const [filteredBookCount, setFilteredBookCount] = useState(0);
   const [allVisibleBookUrls, setAllVisibleBookUrls] = useState<string[]>([]);
   const [allBooksSelected, setAllBooksSelected] = useState(false);
+  const [downloadingUrls, setDownloadingUrls] = useState<string[]>([]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -104,6 +105,7 @@ export function Layout() {
   const handleDownload = async () => {
     if (checked.length > 0) {
       const toDownload = checked;
+      setDownloadingUrls(toDownload);
       setChecked([]);
       await download(toDownload, bookTitles);
       if (failures.length > 0) {
@@ -465,6 +467,7 @@ export function Layout() {
                 searchQuery={searchQuery}
                 onFilteredCountUpdate={handleFilteredCountUpdate}
                 onAvailableLanguagesUpdate={handleAvailableLanguagesUpdate}
+                downloadingUrls={downloadingUrls}
               />
             </Box>
           </>
